@@ -43,12 +43,13 @@
                 <oem-swapname>swap</oem-swapname>
                 <oem-swapsize>8192</oem-swapsize>
             </oemconfig>
+            <size unit="G" additive="true">10</size>
             <systemdisk name="ovirt" preferlvm="true">
                 <volume name="@root=root" size="all" label="root" mountpoint="/"/>
                 <volume name="home" size="1G" label="home" mountpoint="/home"/>
                 <volume name="tmp" size="2G" label="tmp" mountpoint="/tmp"/>
                 <volume name="var" size="18G" label="var" mountpoint="/var"/>
-                <volume name="vartmp" size="4G" label="vartmp" mountpoint="/var/tmp"/>
+                <volume name="vartmp" size="10G" label="vartmp" mountpoint="/var/tmp"/>
                 <volume name="log" size="10G" label="varlog" mountpoint="/var/log"/>
                 <volume name="audit" size="1G" label="audit" mountpoint="/var/log/audit"/>
                 <volume name="swap" label="SWAP"/>
