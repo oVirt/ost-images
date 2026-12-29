@@ -3,9 +3,13 @@
 %{!?release: %global release @PACKAGE_RELEASE@}
 
 # RPM compression parameters
-%{!?xz_num_threads: %global xz_num_threads 2}
-%global _source_payload w9T%{xz_num_threads}.xzdio
-%global _binary_payload w9T%{xz_num_threads}.xzdio
+# The payload is a qcow2 image which is mostly incompressible, so use a
+# cheap compression - xz at level 9 saves ~17% of the size but takes
+# ~3MB/s and dominates the build time, zstd saves most of what is
+# achievable at a negligible cost.
+%{!?payload_compression: %global payload_compression w3T0.zstdio}
+%global _source_payload %{payload_compression}
+%global _binary_payload %{payload_compression}
 
 # Whether certain RPMs are built or not
 %{!?with_storage: %global with_storage 0}
