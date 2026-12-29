@@ -19,6 +19,18 @@ echo -n "%SSH_PUB_KEY%" >> /root/.ssh/authorized_keys
 
 TINYCORE_VERSION=13.14
 
+# Install the cirros test image. The build pre-downloads it into the
+# description directory, which kiwi makes available at /image inside
+# the chroot; fall back to downloading it if it is not there.
+install_cirros() {
+    mkdir -p /usr/share/ovirt-system-tests
+    if [ -f /image/cirros.img ]; then
+        cp /image/cirros.img /usr/share/ovirt-system-tests/cirros.img
+    else
+        wget -O /usr/share/ovirt-system-tests/cirros.img https://github.com/oVirt/ovirt-tinycore-linux/releases/download/v${TINYCORE_VERSION}/oVirtTinyCore64-${TINYCORE_VERSION}.qcow2
+    fi
+}
+
 # History
 echo "export HISTTIMEFORMAT='%F %T '" >> /etc/profile
 
@@ -119,8 +131,8 @@ if [[ "$kiwi_profiles" == *"provision-he"* ]]; then
         dnf -y --nogpgcheck install ovirt-engine-appliance-centos$(rpm --eval '%{centos_ver}')
     fi
 
-    mkdir /usr/share/ovirt-system-tests
-    wget -O /usr/share/ovirt-system-tests/cirros.img https://github.com/oVirt/ovirt-tinycore-linux/releases/download/v${TINYCORE_VERSION}/oVirtTinyCore64-${TINYCORE_VERSION}.qcow2
+    mkdir -p /usr/share/ovirt-system-tests
+    install_cirros
 fi
 
 if [[ "$kiwi_profiles" == *"provision-engine"* ]]; then
@@ -131,8 +143,8 @@ if [[ "$kiwi_profiles" == *"provision-engine"* ]]; then
         ovirt-log-collector \
         ovirt-imageio-client
 
-    mkdir /usr/share/ovirt-system-tests
-    wget -O /usr/share/ovirt-system-tests/cirros.img https://github.com/oVirt/ovirt-tinycore-linux/releases/download/v${TINYCORE_VERSION}/oVirtTinyCore64-${TINYCORE_VERSION}.qcow2
+    mkdir -p /usr/share/ovirt-system-tests
+    install_cirros
 fi
 
 if [[ "$kiwi_profiles" == *"provision-host"* || "$kiwi_profiles" == *"provision-he"* ]]; then

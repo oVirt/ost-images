@@ -47,4 +47,7 @@
         <package name="uuid"/>
         <package name="wget"/>
     </packages>
+    <packages type="image" profiles="provision-engine,provision-he">
+        <file name="cirros.img"/>
+    </packages>
 </image>

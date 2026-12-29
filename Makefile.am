@@ -68,7 +68,6 @@ rpm: spec
 		--define "distro $(DISTRO)" \
 		--define "distro_version $(DISTRO_VERSION)" \
 		--define "release $(PACKAGE_RELEASE)" \
-		--define "xz_num_threads 2" \
 		--define "with_storage $(if $(BUILD_STORAGE),1,0)" \
 		--define "with_engine_installed $(if $(BUILD_ENGINE_INSTALLED),1,0)" \
 		--define "with_host_installed $(if $(BUILD_HOST_INSTALLED),1,0)" \
