@@ -24,6 +24,7 @@ jobs:
     permissions:
       pull-requests: write
     strategy:
+      fail-fast: false
       matrix:
         os: [ 'centos', 'almalinux' ]
         version: [ '9', '10' ]
