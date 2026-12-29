@@ -6,7 +6,7 @@ on:
       selenium_version:
         required: true
         type: string
-        default: "4.5.0"
+        default: "4.55.0"
 
 env:
   IMAGE_REGISTRY: quay.io
@@ -27,7 +27,7 @@ jobs:
         run: podman tag docker.io/selenium/${{ matrix.image }}:${{ matrix.tag }} ovirt/selenium-${{ matrix.image }}:latest
       - name: Push to Quay.io
         id: push-to-quay
-        uses: redhat-actions/push-to-registry@v2
+        uses: redhat-actions/push-to-registry@v3
         with:
           image: ovirt/selenium-${{ matrix.image }}
           tags: latest
