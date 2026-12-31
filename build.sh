@@ -4,7 +4,7 @@
 # Source code is supposed to be in ost-images subdir
 # Additional mandatory variables that need to be set:
 # DISTRO - which image to build. Defaults to centos9.
-# BUILD_HE_INSTALLED - build appliance image. set to 0 or "" if you do not want it to be build. Not relevant for "node" distros. Defaults to 1.
+# BUILD_HE_INSTALLED - build appliance image. set to 0 or "" if you do not want it to be build. Defaults to 1.
 
 [[ -d ost-images ]] || { echo "missing ost-images subdir"; exit 1; }
 
